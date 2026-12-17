@@ -1,22 +1,21 @@
-name: Label Issues (Permissions Example)
+name: Label Issues (Script Injection Example)
+
 on:
   issues:
     types:
       - opened
+
 jobs:
   
   assign-label:
     runs-on: ubuntu-latest
-    steps:
 
-      - name: Assign label
-        if: contains(github.event.issue.title, 'bug')
+    steps:
+      - name: Check issue title
         run: |
-          curl -X POST \
-          --url https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.issue.number }}/labels \
-          -H 'authorization: Bearer ${{ secrets.GITHUB_TOKEN }}' \
-          -H 'content-type: application/json' \
-          -d '{
-              "labels": ["bug"]
-            }' \
-          --fail
+          title="${{ github.event.issue.title }}"
+          if [[ "$title" == *"bug"* ]]; then
+            echo "Issue is about a bug"
+          else
+            echo "Issue is not about a bug"
+          fi

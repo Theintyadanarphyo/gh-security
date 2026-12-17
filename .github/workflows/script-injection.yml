@@ -1,18 +1,21 @@
-name: Label Issues (Script Injection Example)
+name: Label Issues (Secure Example)
+
 on:
   issues:
     types:
       - opened
+
 jobs:
   assign-label:
     runs-on: ubuntu-latest
-    
+
     steps:
       - name: Check issue title
+        env:
+          TITLE: ${{ github.event.issue.title }}
         run: |
-         title="${{ github.event.issue.title }}"
-          if [[ "$title" == *"bug"* ]]; then
-          echo "Issue is about a bug"
+          if [[ "$TITLE" == *"bug"* ]]; then
+            echo "Issue is about a bug"
           else
-          echo "Issue is not about a bug"
+            echo "Issue is not about a bug"
           fi
