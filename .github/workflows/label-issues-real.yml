@@ -4,9 +4,11 @@ on:
     types:
       - opened
 jobs:
+  
   assign-label:
     runs-on: ubuntu-latest
     steps:
+
       - name: Assign label
         if: contains(github.event.issue.title, 'bug')
         run: |
